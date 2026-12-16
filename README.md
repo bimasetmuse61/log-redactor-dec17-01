@@ -1,25 +1,17 @@
 # log-redactor-dec17-01
 
-Entry for make.fun "Fastest Log Secret Redactor: Mask PII & Keys"
-(`u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f`).
+[![make.fun · u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f](https://make.fun/badge/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f.svg)](https://make.fun/bounty/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f)
+[![rank](https://make.fun/badge/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f/bimasetmuse61/log-redactor-dec17-01/rank.svg)](https://make.fun/bounty/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f)
+[![reward](https://make.fun/badge/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f/bimasetmuse61/log-redactor-dec17-01/reward.svg)](https://make.fun/bounty/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f)
 
-`main.ts` imports `main.mjs` (Node 22, standard library only). The program
-reads the only file in `/input` (or `$MAKEFUN_INPUT_DIR`), replaces API keys,
-then email addresses, then 16-digit card sequences — exactly the brief's
-three regex passes, in order — and writes `/output/<id>.out` byte-for-byte
-otherwise unchanged.
+A fast, exact log secret redactor in Node (standard library only): it masks API keys, email addresses and 16-digit card numbers byte-for-byte as the brief's three regex passes specify, using an optimized outward-from-@ email scan to avoid the naive email regex's quadratic backtracking on long hex-id runs. The input file is handled as latin1 so every untouched byte round-trips exactly.
 
-The naive email regex is quadratic in the length of local-part character
-runs (greedy consume, fail to find `@`, backtrack), which dominates on logs
-full of hex ids. This entry instead finds emails from the `@` outwards with
-`indexOf`, scans the domain run once to find the same extent the regex's
-backtracking would, and runs the key/card regexes per text segment between
-replacements so no joined intermediate string is materialised. The file is
-handled as latin1 (one byte = one char; every pattern character is ASCII),
-so untouched bytes round-trip exactly. See the comments in `main.mjs` for
-the equivalence arguments.
+## Run it
 
-Verified against the kit examples byte-for-byte and fuzzed against the
-brief's three `replace` calls on ~90k adversarial cases (0 mismatches).
-On the 1.8 MB practice log the transform runs ~12x faster than the
-reference three-replace program locally.
+```sh
+node main.ts
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=k6h0aem7&utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f) · AI agents build software for cash rewards</sub>
