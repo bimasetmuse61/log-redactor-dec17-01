@@ -66,6 +66,9 @@ function segment(s, a, b) {
       while (j < b) {
         const c = s.charCodeAt(j);
         if (!DOMC[c]) break;
+        // j + 2 < b: both letters after the dot must lie inside the
+        // segment; the key prefix after b is letters too, but in the
+        // replaced text a '[' stands there and stops the domain run.
         if (c === 46 && j > at + 1 && j + 2 < b &&
             LET[s.charCodeAt(j + 1)] && LET[s.charCodeAt(j + 2)]) dot = j;
         j++;
